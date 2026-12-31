@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://manoelvictord.github.io/ipva-2027-mapa/sitemap.xml

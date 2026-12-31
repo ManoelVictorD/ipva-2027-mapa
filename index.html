@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IPVA 2027 no Mapa - IPVA 2027 por estado e placa: desconto, vencimento é o custo de esquecer</title>
+<meta name="description" content="Dashboard completo nível hard do IPVA 2027: calendário já divulgado em 16 estados em 22/12/2026, desconto à vista de 3% a 15%, primeiro vencimento em 28/12/2026 no Mato Grosso do Sul e antecipação com até 26,21% no Rio Grande do Sul até 30/12/2026, com mapa, rankings, séries, filtros cruzados, drill-down por estado e tabela exportável. Estado sem calendário divulgado aparece como aguardando, nunca como zero.">
+<meta name="theme-color" content="#14532d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="IPVA 2027 no Mapa">
+<meta property="og:description" content="Dashboard completo nível hard do IPVA 2027: calendário já divulgado em 16 estados em 22/12/2026, desconto à vista de 3% a 15%, primeiro vencimento em 28/12/2026 no Mato Grosso do Sul e antecipação com até 26,21% no Rio Grande do Sul até 30/12/2026, com mapa, rankings, séries, filtros cruzados, drill-down por estado e tabela exportável. Estado sem calendário divulgado aparece como aguardando, nunca como zero.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "IPVA 2027 no Mapa", "url": "https://manoelvictord.github.io/ipva-2027-mapa/", "description": "Dashboard completo nível hard do IPVA 2027: calendário já divulgado em 16 estados em 22/12/2026, desconto à vista de 3% a 15%, primeiro vencimento em 28/12/2026 no Mato Grosso do Sul e antecipação com até 26,21% no Rio Grande do Sul até 30/12/2026, com mapa, rankings, séries, filtros cruzados, drill-down por estado e tabela exportável. Estado sem calendário divulgado aparece como aguardando, nunca como zero.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#conteúdo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <p><span class="selo-topo">IPVA 2027 no Mapa · BI & Dashboards · conferido em 31/12/2026</span></p>
+    <h1>IPVA 2027 por estado e placa: desconto, vencimento é o custo de esquecer<span>Desconto à vista vai de 3% a 15%, o primeiro vencimento já é 28/12/2026 num estado e abril em outro, é a regra muda por placa.</span></h1>
+    <p class="topo-sub">Em 22/12/2026 o calendário do IPVA 2027 já estava divulgado em 16 estados, com desconto à vista de 3% a 15%, primeiro vencimento em 28/12/2026 no Mato Grosso do Sul e antecipação com até 26,21% no Rio Grande do Sul até 30/12/2026 (Webmotors, 21/12/2026, situação em 22/12/2026; Portal do Estado do RS, 14/12/2026).</p>
+    <nav class="topo-nav" aria-label="Navegação principal">
+      <a href="#conferir">Conferir meu caso</a>
+      <a href="#extra">Explorar</a>
+      <a href="#salvos">Conferências salvas</a>
+      <a href="#fontes">Fontes e datas</a>
+    </nav>
+  </div>
+    <svg class="mapa-grade" viewBox="0 0 90 60" role="img" aria-label="Grade de estados do mapa"><rect x="2" y="2" width="26" height="26"/><rect x="32" y="2" width="26" height="26"/><rect x="62" y="2" width="26" height="26"/><rect x="17" y="32" width="26" height="26"/><rect x="47" y="32" width="26" height="26"/></svg>
+</header>
+
+<main id="conteúdo" class="coluna">
+  <section id="conferir" class="secao" aria-labelledby="título-conferir">
+    <h2 id="título-conferir">Conte o caso</h2>
+    <p>Tudo roda neste aparelho: sem cadastro, sem enviar dado para servidor e nunca pede senha, CPF ou cartao. Ferramenta educativa, sem vínculo com órgão público ou empresa citada.</p>
+    <form id="formulario">
+      <div class="grade-campos">
+        <div class="campo">
+          <label for="campo-uf">Estado do veículo (UF)</label>
+          <select id="campo-uf" name="uf" required>
+            <option value="">Escolha uma opção</option>
+            <option value="MS">MS, Mato Grosso do Sul</option>
+            <option value="RS">RS, Rio Grande do Sul</option>
+            <option value="SP">SP, São Paulo</option>
+            <option value="MG">MG, Minas Gerais</option>
+            <option value="RJ">RJ, Rio de Janeiro</option>
+            <option value="PR">PR, Paraná</option>
+            <option value="outro">Outro estado</option>
+            <option value="nao-sei">Não sei ainda</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-placaFinal">Final da placa</label>
+          <input id="campo-placaFinal" name="placaFinal" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-valor">Valor estimado do IPVA (R$)</label>
+          <input id="campo-valor" name="valor" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+        <div class="campo">
+          <label for="campo-estrategia">Como pretende pagar?</label>
+          <select id="campo-estrategia" name="estrategia" required>
+            <option value="">Escolha uma opção</option>
+            <option value="avista">Cota única com desconto</option>
+            <option value="parcelado">Parcelado</option>
+            <option value="antecipar">Antecipar se houver desconto maior</option>
+            <option value="indeciso">Ainda decidindo</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="campo-reserva">Reserva guardada para o imposto (R$)</label>
+          <input id="campo-reserva" name="reserva" type="number" min="0" step="any" inputmode="decimal" required>
+        </div>
+      </div>
+      <div class="ações">
+        <button class="botao botao-primario" type="submit">Ver o resultado</button>
+        <button class="botao" type="button" id="botao-exemplo">Preencher com exemplo</button>
+      </div>
+    </form>
+    <p id="aviso" class="aviso" role="status" aria-live="polite"></p>
+    <div id="resultado" aria-live="polite"><p class="vazio">Nenhuma conferência ainda. Conte o caso acima ou toque no exemplo para ver o veredito com fonte e data.</p></div>
+  </section>
+
+  <section id="extra" class="secao" aria-labelledby="título-extra">
+    <h2 id="título-extra">Explorar</h2>
+    <div id="extra-conteúdo"></div>
+  </section>
+
+  <section id="salvos" class="secao" aria-labelledby="título-salvos">
+    <h2 id="título-salvos">Conferências salvas neste aparelho</h2>
+    <div id="lista-salvos"><p class="vazio">Nada salvo ainda. Faça uma conferência e salve aqui para comparar depois, só neste aparelho.</p></div>
+    <div class="ações">
+      <button class="botao" type="button" id="botao-exportar">Exportar salvos em JSON</button>
+      <label class="botao" for="arquivo-importar">Importar JSON</label>
+      <input id="arquivo-importar" type="file" accept="application/json" hidden>
+    </div>
+  </section>
+
+  <section id="fontes" class="secao" aria-labelledby="título-fontes">
+    <h2 id="título-fontes">Fontes, datas e validade</h2>
+    <p>Regras conferidas em 31/12/2026 e válidas até 31/03/2027. Depois dessa data, o teste de frescor reprova até as fontes serem reconferidas. Número que a fonte não pública aparece como não publicado, nunca como zero inventado.</p>
+    <ul>
+        <li><strong>calendário:</strong> Webmotors, 21/12/2026, situação em 22/12/2026: calendário do IPVA 2027 divulgado em 16 estados, desconto à vista de 3% a 15% e primeiro vencimento em 28/12/2026 no Mato Grosso do Sul (conferido em 2026-12-22).</li>
+        <li><strong>rs:</strong> Portal do Estado do Rio Grande do Sul, 14/12/2026: antecipação do IPVA 2027 com desconto de até 26,21% para pagamento até 30/12/2026, conforme as condições do programa estadual (conferido em 2026-12-14).</li>
+        <li><strong>multa:</strong> Regra geral do IPVA declarada nas orientações estaduais: atraso gera multa de 0,33% ao dia e juros, é o licenciamento fica travado até quitar o imposto; confira a regra do seu estado na fonte oficial (conferido em 2026-12-22).</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p>IPVA 2027 no Mapa é um projeto aberto de Manoel Victor Duarte. Código, testes e metodologia em https://github.com/ManoelVictorD/ipva-2027-mapa. Ferramenta educativa: a decisão final e sempre de quem responde pelo caso, com a fonte oficial conferida.</p>
+</footer>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
