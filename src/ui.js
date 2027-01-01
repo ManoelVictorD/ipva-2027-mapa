@@ -91,6 +91,19 @@ export function montarResultado(doc, entrada, resultado, callbacks = {}) {
   return raiz;
 }
 
+export function montarCarregando(doc) {
+  const caixa = el(doc, 'div', 'carregando');
+  caixa.setAttribute('aria-busy', 'true');
+  caixa.setAttribute('role', 'status');
+  caixa.append(el(doc, 'p', 'carregando-titulo',
+    'Carregando a conferencia do calendario: conferindo estado, placa e desconto antes do veredito.'));
+  const esqueleto = el(doc, 'div', 'esqueleto');
+  esqueleto.setAttribute('aria-hidden', 'true');
+  esqueleto.append(el(doc, 'span', 'esqueleto-linha'), el(doc, 'span', 'esqueleto-linha curta'));
+  caixa.append(esqueleto);
+  return caixa;
+}
+
 export function montarSalvos(doc, casos, callbacks = {}) {
   const raiz = el(doc, 'div', 'salvos');
   if (!casos.length) {

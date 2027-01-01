@@ -21,3 +21,17 @@
 | Exploratorio | Sessao de conferência visual das capturas antes da publicação, registrada no log do lote |
 
 Camadas sem superficie neste produto estatico local: firmware, HIL e banco de dados não se aplicam porque não ha hardware nem persistencia em servidor; a persistencia local e testada na camada de unidade e UI.
+
+## Matriz A65 e testes antecipatorios deste painel
+
+Camadas com evidencia: unidade e regras em `tests/regras.test.js`,
+componente e estados em `tests/ui-estados.test.js`, estatica e seguranca
+em `tests/static.test.js`, frescor em `tests/frescor.test.js`, fuzz com
+seed fixo em `scripts/fuzz.mjs`, coverage com ratchet, mutacao Stryker
+agendada, console silencioso, axe, regressao visual, performance,
+teclado e dependencias no CI. Tecnicas antecipatorias reais:
+metamorfico de monotonicidade do desconto e do custo de atraso e
+combinatorial de filtros de estados em `tests/antecipatorios.test.js`,
+alem de golden do exemplo deterministico. Camadas sem superficie:
+firmware, HIL e banco de dados em servidor, porque o painel e estatico
+e a persistencia e local no aparelho.

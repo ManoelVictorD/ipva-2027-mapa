@@ -322,3 +322,12 @@
   padding: var(--espaco-1, 0.5rem);
   z-index: 10;
 }
+
+/* Estado carregando sem salto de layout: altura reservada igual a do
+   cartao de veredito, esqueleto decorativo fora da arvore acessivel. */
+.carregando { min-height: calc(var(--espaco-4) * 5); border: 2px dashed var(--linha); border-radius: var(--raio); padding: var(--espaco-2); }
+.carregando-titulo { font-size: var(--texto-grande); color: var(--primaria); }
+.esqueleto { display: grid; gap: var(--espaco-1); margin-top: var(--espaco-2); }
+.esqueleto-linha { display: block; min-height: var(--texto-grande); background: var(--linha); border-radius: var(--raio-menor); }
+.esqueleto-linha.curta { max-width: 55%; }
+@media (prefers-reduced-motion: reduce) { .esqueleto-linha { animation: none; } }

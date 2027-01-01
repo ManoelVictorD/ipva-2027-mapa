@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { avaliar } from '../src/lib/regras.js';
 import { EXEMPLO } from '../src/lib/dados.js';
-import { montarErros, montarResultado, montarSalvos } from '../src/ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from '../src/ui.js';
 import { montarRelatorio } from '../src/lib/relatorio.js';
 
 describe('ui do resultado', () => {
@@ -63,5 +63,16 @@ describe('ui do resultado', () => {
     expect(texto).toContain('31/03/2027');
     expect(montarRelatorio(EXEMPLO, null)).toBe('');
     expect(montarRelatorio(EXEMPLO, { ok: false })).toBe('');
+  });
+});
+
+describe('estado carregando do painel', () => {
+  it('carregando anuncia busy, reserva altura e nao finge resultado', () => {
+    const node = montarCarregando(document);
+    expect(node.getAttribute('aria-busy')).toBe('true');
+    expect(node.getAttribute('role')).toBe('status');
+    expect(node.textContent).toContain('Carregando a conferencia do calendario');
+    expect(node.querySelector('.esqueleto').getAttribute('aria-hidden')).toBe('true');
+    expect(node.querySelector('.veredito-titulo')).toBeNull();
   });
 });

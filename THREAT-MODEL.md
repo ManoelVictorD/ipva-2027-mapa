@@ -34,3 +34,18 @@ Aplicação web estática (PWA) servida no GitHub Pages, sem backend, sem conta,
 ## Canario
 
 - **Canary token (A49) plantado em 31/12/2026:** https://j9u3td3z4w11ce3k0bb50vv5u.canarytokens.com/ - tripwire de detecção. Não acesse: o acesso dispara alerta ao mantenedor, por desenho.
+
+## Catalogo A57 a A64 neste dashboard
+
+| Item | Aplicacao neste produto | Evidencia |
+|---|---|---|
+| A57 | Matriz viva dos catalogos OWASP, ASVS, CWE e LGPD recortada para dashboard estatico com dados fiscais datados; cobertura declarada por superficie, sem promessa absoluta | Tabela de ameacas acima e `docs/MATRIZ-TESTES.md` |
+| A58 | ASVS nivel 1: sem login, sem pagamento e sem dado pessoal em servidor; validacao de entrada e saida escapada no cliente | `src/lib/validators.js` e testes de dado hostil em `tests/ui-estados.test.js` |
+| A59 | Sem LLM, agente ou MCP no produto; o risco de instrucao escondida entra como dado de calendario nao confiavel, tratado como texto e nunca como comando | Renderizacao so com textContent em `src/ui.js` |
+| A60 | KEV cruzado com o inventario de dependencias do lockfile; alerta aberto reprova a passada | Dependabot, Trivy e auditoria de dependencias no CI |
+| A61 | Release pelo GitHub Pages com SBOM e atestacao conferida por script do repo | `scripts/verificar-atestacao.sh` e workflow de release |
+| A62 | Superficie web e PWA; sem cloud propria, Kubernetes, IoT ou desktop instalado | `public/manifest.webmanifest` e service worker do shell |
+| A63 | Humano: calendario falso compartilhado em rede social nao autentica regra; a pagina manda conferir a fonte oficial do estado antes de pagar | Fontes nomeadas com data em `src/lib/dados.js` |
+| A64 | Deteccao e resposta exercitadas: frescor vencido, CI vermelho e Pages fora do ar tem procedimento nomeado | `docs/RUNBOOK.md` e `docs/INCIDENT-RESPONSE.md` |
+
+Matriz A65: as camadas de teste deste dashboard, com evidencia ou superficie inexistente nomeada, estao em `docs/MATRIZ-TESTES.md`.

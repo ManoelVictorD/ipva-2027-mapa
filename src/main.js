@@ -8,7 +8,7 @@ import { lerParametros } from './lib/validators.js';
 import { apagarCaso, exportarCasos, importarCasos, lerCasos, salvarCaso } from './lib/store.js';
 import { montarRelatorio } from './lib/relatorio.js';
 import { atualizarSelo, pedirPersistencia, registrarSyncPeriodico } from './lib/pwa.js';
-import { montarErros, montarResultado, montarSalvos } from './ui.js';
+import { montarCarregando, montarErros, montarResultado, montarSalvos } from './ui.js';
 import { montarExtra } from './extra-ui.js';
 
 const doc = document;
@@ -97,7 +97,9 @@ function mostrar(entrada) {
 
 formulario?.addEventListener('submit', (evento) => {
   evento.preventDefault();
-  mostrar(lerFormulario());
+  const entrada = lerFormulario();
+  resultadoEl.replaceChildren(montarCarregando(doc));
+  requestAnimationFrame(() => mostrar(entrada));
 });
 
 doc.querySelector('#botao-exemplo')?.addEventListener('click', () => {
