@@ -1,7 +1,7 @@
 {
   "description": "Dashboard completo nível hard do IPVA 2027: calendário já divulgado em 16 estados em 22/12/2026, desconto à vista de 3% a 15%, primeiro vencimento em 28/12/2026 no Mato Grosso do Sul e antecipação com até 26,21% no Rio Grande do Sul até 30/12/2026, com mapa, rankings, séries, filtros cruzados, drill-down por estado e tabela exportável. Estado sem calendário divulgado aparece como aguardando, nunca como zero.",
   "devDependencies": {
-    "@stryker-mutator/core": "^10.1.1",
+    "@stryker-mutator/core": "^10.2.0",
     "@stryker-mutator/vitest-runner": "^10.1.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
